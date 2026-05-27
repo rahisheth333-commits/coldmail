@@ -1,0 +1,70 @@
+# ===== YOUR OFFERING =====
+# Fill these in. The AI uses them to write each personalized email.
+sender:
+  name: "Rahi"
+  company: "Rahi - Freelance Finance"
+  role: "Finance Consultant"
+  website: ""                    # add your website / LinkedIn URL if you have one
+  calendar_link: ""              # add a Calendly / Cal.com link if you want a meeting CTA
+
+  # Portfolios live in ./portfolios.yaml — manage via:
+  #   python main.py portfolio add | list | remove <slug> | show <slug>
+  # The AI picks ONE entry per email that best fits the recipient.
+
+service:
+  # One-sentence pitch (what you sell)
+  pitch: "I help startups and founders get investor-ready financials — financial modeling, Excel cleanup, and finance dashboards built fast."
+  # Concrete value props (3-5 bullet points)
+  value_props:
+    - "3+ years building financial models and dashboards for startups"
+    - "Investor-ready 3-statement models, cap tables, and fundraise decks"
+    - "Clean, automated dashboards that replace messy spreadsheets"
+    - "Worked with multiple early-stage founders and freelance clients"
+  # Who you typically help
+  ideal_customer: "Early-stage founders, freelancers, and small startup teams who need clean financials but don't want to hire a full-time finance person yet"
+  # Common pain points you solve
+  pain_points:
+    - "Investor asking for a financial model and you don't have one ready"
+    - "Spreadsheets are a mess — numbers don't tie out across tabs"
+    - "No real-time view of cash runway, MRR, or unit economics"
+    - "Spending hours each month updating a P&L manually"
+
+# ===== EMAIL BEHAVIOR =====
+email:
+  # How many follow-ups to send before giving up (excluding the initial email)
+  max_followups: 4
+  # Days between follow-ups
+  followup_interval_days: 2
+  # Daily send cap (Gmail free tier ~500/day; stay conservative to avoid spam flags)
+  daily_send_limit: 40
+  # Subject line style guidance for the AI
+  subject_style: "Short, lowercase, curiosity-driven, max 6 words, no clickbait"
+  # Tone for the body
+  tone: "Casual, founder-to-founder, direct. No corporate fluff. Max 100 words. Mention exactly one portfolio link that fits this specific recipient."
+
+# ===== LEAD DISCOVERY =====
+discovery:
+  # Daily quota for `python main.py find-daily`. The command is idempotent —
+  # if today's verified count already meets this number, re-running is a no-op.
+  daily_target: 100
+  # Where to look. Set to true/false to enable each source.
+  sources:
+    yc_directory: true        # Y Combinator company directory
+    product_hunt: true        # Recent Product Hunt launches
+    website_scrape: true      # Generic website contact/about page scraping
+    hunter_api: false         # Set true and add HUNTER_API_KEY to enable
+    apollo_api: false         # Set true and add APOLLO_API_KEY to enable
+  # `find-daily` also reads every file under ./targets/*.txt
+  # (one domain per line) and scrapes those for public emails.
+  # To boost yield: add more files like targets/yc_s25.txt, targets/yc_f25.txt
+  # Email pattern guesses if no email is published (used as last resort)
+  email_patterns:
+    - "founders@{domain}"
+    - "hello@{domain}"
+    - "team@{domain}"
+    - "{first}@{domain}"
+    - "{first}.{last}@{domain}"
+
+# ===== DATABASE =====
+database:
+  path: "./cold_mail.db"

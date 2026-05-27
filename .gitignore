@@ -1,0 +1,11 @@
+.env
+google_credentials.json
+google_token.json
+*.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Generated lead lists — contain real emails, keep private
+output/

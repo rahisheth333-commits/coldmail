@@ -1,0 +1,41 @@
+services:
+- slug: finance-modeling
+  name: Financial modeling for startups
+  pitch: I help early-stage founders get investor-ready financials — 3-statement models,
+    cap tables, and finance dashboards built fast.
+  target_keywords:
+  - SaaS
+  - fintech
+  - AI startup
+  - B2B software
+  - DTC
+  target_company_traits:
+  - pre-seed
+  - seed stage
+  - raising next round
+  - 2-15 employees
+  - founder still managing books
+  target_roles:
+  - Founder
+  - CEO
+  - Co-founder
+  - COO
+  daily_email_target: 100
+  enabled: true
+- slug: ai-engineering-retainer
+  name: AI engineering retainer
+  pitch: I build internal AI tools for startups on a monthly retainer
+  target_keywords:
+  - AI
+  - ML
+  - automation
+  target_company_traits:
+  - seed
+  - series A
+  - 5-30 employees
+  target_roles:
+  - CTO
+  - Head of Engineering
+  - Founder
+  daily_email_target: 30
+  enabled: true

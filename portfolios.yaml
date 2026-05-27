@@ -1,0 +1,15 @@
+# Portfolios shown in cold emails. The AI picks ONE per recipient.
+# Add via:  python main.py portfolio add
+# List via: python main.py portfolio list
+#
+# Schema per entry:
+#   slug:         short id
+#   title:        short project name
+#   description:  what the project shows / problem solved
+#   url:          public link the AI pastes in the email
+#   tags:         (optional) keywords for matching, e.g. [saas, dashboard]
+#   client_type:  (optional) e.g. "Series A SaaS founder"
+#   outcome:      (optional) concrete result
+#
+# When this list is empty, emails are sent without a portfolio link.
+portfolios: []
